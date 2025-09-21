@@ -1,0 +1,359 @@
+@prefix : <http://example.org/yelp#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# Ontology Metadata
+#################################################################
+
+: a owl:Ontology ;
+   rdfs:label "Yelp Ontology"@en ;
+   rdfs:comment "Ontology schema for Yelp dataset (Business, User, Review, Tip)"@en ;
+   owl:versionInfo "1.0" .
+
+#################################################################
+# Classes
+#################################################################
+
+:Business a owl:Class .
+:Review a owl:Class .
+:User a owl:Class .
+:Tip a owl:Class .
+:Category a owl:Class .
+:Address a owl:Class .
+:OpeningHours a owl:Class .
+
+#################################################################
+# Object Properties
+#################################################################
+
+:hasReview a owl:ObjectProperty ;
+    rdfs:domain :Business ;
+    rdfs:range :Review .
+
+:writtenBy a owl:ObjectProperty ;
+    rdfs:domain :Review ;
+    rdfs:range :User .
+
+:hasTip a owl:ObjectProperty ;
+    rdfs:domain :Business ;
+    rdfs:range :Tip .
+
+:tipWrittenBy a owl:ObjectProperty ;
+    rdfs:domain :Tip ;
+    rdfs:range :User .
+
+:hasCategory a owl:ObjectProperty ;
+    rdfs:domain :Business ;
+    rdfs:range :Category .
+
+:hasAddress a owl:ObjectProperty ;
+    rdfs:domain :Business ;
+    rdfs:range :Address .
+
+:hasOpeningHours a owl:ObjectProperty ;
+    rdfs:domain :Business ;
+    rdfs:range :OpeningHours .
+
+:hasFriend a owl:ObjectProperty ;
+    rdfs:domain :User ;
+    rdfs:range :User .
+
+#################################################################
+# Datatype Properties
+#################################################################
+
+## Business
+:businessId a owl:DatatypeProperty ;
+    rdfs:domain :Business ;
+    rdfs:range xsd:string .
+
+:name a owl:DatatypeProperty ;
+    rdfs:domain :Business ;
+    rdfs:range xsd:string .
+
+:isOpen a owl:DatatypeProperty ;
+    rdfs:domain :Business ;
+    rdfs:range xsd:boolean .
+
+:latitude a owl:DatatypeProperty ;
+    rdfs:domain :Business ;
+    rdfs:range xsd:float .
+
+:longitude a owl:DatatypeProperty ;
+    rdfs:domain :Business ;
+    rdfs:range xsd:float .
+
+## Review
+:reviewId a owl:DatatypeProperty ;
+    rdfs:domain :Review ;
+    rdfs:range xsd:string .
+
+:stars a owl:DatatypeProperty ;
+    rdfs:domain :Review ;
+    rdfs:range xsd:integer .
+
+:reviewDate a owl:DatatypeProperty ;
+    rdfs:domain :Review ;
+    rdfs:range xsd:date .
+
+:reviewText a owl:DatatypeProperty ;
+    rdfs:domain :Review ;
+    rdfs:range xsd:string .
+
+:useful a owl:DatatypeProperty ;
+    rdfs:domain :Review ;
+    rdfs:range xsd:integer .
+
+:funny a owl:DatatypeProperty ;
+    rdfs:domain :Review ;
+    rdfs:range xsd:integer .
+
+:cool a owl:DatatypeProperty ;
+    rdfs:domain :Review ;
+    rdfs:range xsd:integer .
+
+## User
+:userId a owl:DatatypeProperty ;
+    rdfs:domain :User ;
+    rdfs:range xsd:string .
+
+:userName a owl:DatatypeProperty ;
+    rdfs:domain :User ;
+    rdfs:range xsd:string .
+
+:yelpingSince a owl:DatatypeProperty ;
+    rdfs:domain :User ;
+    rdfs:range xsd:date .
+
+:fans a owl:DatatypeProperty ;
+    rdfs:domain :User ;
+    rdfs:range xsd:integer .
+
+## Tip
+:tipText a owl:DatatypeProperty ;
+    rdfs:domain :Tip ;
+    rdfs:range xsd:string .
+
+:tipDate a owl:DatatypeProperty ;
+    rdfs:domain :Tip ;
+    rdfs:range xsd:date .
+
+:complimentCount a owl:DatatypeProperty ;
+    rdfs:domain :Tip ;
+    rdfs:range xsd:integer .
+
+## Address
+:street a owl:DatatypeProperty ;
+    rdfs:domain :Address ;
+    rdfs:range xsd:string .
+
+:city a owl:DatatypeProperty ;
+    rdfs:domain :Address ;
+    rdfs:range xsd:string .
+
+:state a owl:DatatypeProperty ;
+    rdfs:domain :Address ;
+    rdfs:range xsd:string .
+
+:postalCode a owl:DatatypeProperty ;
+    rdfs:domain :Address ;
+    rdfs:range xsd:string .
+
+## OpeningHours
+:dayOfWeek a owl:DatatypeProperty ;
+    rdfs:domain :OpeningHours ;
+    rdfs:range xsd:string .
+
+:openTime a owl:DatatypeProperty ;
+    rdfs:domain :OpeningHours ;
+    rdfs:range xsd:string .
+
+:closeTime a owl:DatatypeProperty ;
+    rdfs:domain :OpeningHours ;
+    rdfs:range xsd:string .
+
+
+
+#################################################################
+# Subclasses for Review
+#################################################################
+
+:UsefulReview a owl:Class ;
+    rdfs:subClassOf :Review ,
+        [ a owl:Restriction ;
+          owl:onProperty :useful ;
+          owl:minQualifiedCardinality "10"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:integer ] .
+
+:FunnyReview a owl:Class ;
+    rdfs:subClassOf :Review ,
+        [ a owl:Restriction ;
+          owl:onProperty :funny ;
+          owl:minQualifiedCardinality "5"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:integer ] .
+
+
+:CoolReview a owl:Class ;
+    rdfs:subClassOf :Review ,
+        [ a owl:Restriction ;
+          owl:onProperty :cool ;
+          owl:someValuesFrom [
+              a rdfs:Datatype ;
+              owl:onDatatype xsd:integer ;
+              owl:withRestrictions (
+                 [ xsd:minInclusive 5 ]
+              )
+          ]
+        ] .
+
+:HighRatedReview a owl:Class ;
+    rdfs:subClassOf :Review ,
+        [ a owl:Restriction ;
+          owl:onProperty :stars ;
+          owl:minQualifiedCardinality "4"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:integer ] .
+
+:LowRatedReview a owl:Class ;
+    rdfs:subClassOf :Review ,
+        [ a owl:Restriction ;
+          owl:onProperty :stars ;
+          owl:maxQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:integer ] .
+
+:ControversialReview a owl:Class ;
+    rdfs:subClassOf :Review ,
+        [ a owl:Restriction ;
+          owl:onProperty :useful ;
+          owl:minQualifiedCardinality "5"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:integer ] ,
+        [ a owl:Restriction ;
+          owl:onProperty :funny ;
+          owl:minQualifiedCardinality "5"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:integer ] .
+
+#################################################################
+# Subclasses for User
+#################################################################
+
+:FriendlyUser a owl:Class ;
+    rdfs:subClassOf :User ,
+        [ a owl:Restriction ;
+          owl:onProperty :hasFriend ;
+          owl:minQualifiedCardinality "50"^^xsd:nonNegativeInteger ;
+          owl:onClass :User ] .
+
+:InfluencerUser a owl:Class ;
+    rdfs:subClassOf :User ,
+        [ a owl:Restriction ;
+          owl:onProperty :fans ;
+          owl:minQualifiedCardinality "500"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:integer ] .
+
+:ActiveReviewer a owl:Class ;
+    rdfs:subClassOf :User ,
+        [ a owl:Restriction ;
+          owl:onProperty :hasReview ;
+          owl:minQualifiedCardinality "20"^^xsd:nonNegativeInteger ;
+          owl:onClass :Review ] .
+
+:HelpfulReviewer a owl:Class ;
+    rdfs:subClassOf :User ,
+        [ a owl:Restriction ;
+          owl:onProperty :hasReview ;
+          owl:someValuesFrom :UsefulReview ] .
+
+:FunnyReviewer a owl:Class ;
+    rdfs:subClassOf :User ,
+        [ a owl:Restriction ;
+          owl:onProperty :hasReview ;
+          owl:someValuesFrom :FunnyReview ] .
+
+:ControversialReviewer a owl:Class ;
+    rdfs:subClassOf :User ,
+        [ a owl:Restriction ;
+          owl:onProperty :hasReview ;
+          owl:someValuesFrom :ControversialReview ] .
+
+#################################################################
+# Subclasses for Business
+#################################################################
+
+:MexicanRestaurant a owl:Class ;
+    rdfs:subClassOf :Business ,
+        [ a owl:Restriction ;
+          owl:onProperty :hasCategory ;
+          owl:hasValue :Mexican ] .
+
+:BurgerPlace a owl:Class ;
+    rdfs:subClassOf :Business ,
+        [ a owl:Restriction ;
+          owl:onProperty :hasCategory ;
+          owl:hasValue :Burgers ] .
+
+:Business24h a owl:Class ;
+    rdfs:subClassOf :Business ,
+        [ a owl:Restriction ;
+          owl:onProperty :hasOpeningHours ;
+          owl:someValuesFrom [
+              a owl:Class ;
+              owl:intersectionOf (
+                 [ a owl:Restriction ; owl:onProperty :openTime ; owl:hasValue "00:00" ]
+                 [ a owl:Restriction ; owl:onProperty :closeTime ; owl:hasValue "23:59" ]
+              )
+          ]
+        ] .
+
+:NightBusiness a owl:Class ;
+    rdfs:subClassOf :Business ,
+        [ a owl:Restriction ;
+          owl:onProperty :hasOpeningHours ;
+          owl:someValuesFrom [
+              a owl:Restriction ;
+              owl:onProperty :closeTime ;
+              owl:minQualifiedCardinality "23"^^xsd:integer ;
+              owl:onDataRange xsd:integer
+          ]
+        ] .
+
+:HighRatedBusiness a owl:Class ;
+    rdfs:subClassOf :Business ,
+        [ a owl:Restriction ;
+          owl:onProperty :hasReview ;
+          owl:someValuesFrom :HighRatedReview ] .
+
+:ControversialBusiness a owl:Class ;
+    rdfs:subClassOf :Business ,
+        [ a owl:Restriction ;
+          owl:onProperty :hasReview ;
+          owl:someValuesFrom :ControversialReview ] .
+
+#################################################################
+# Subclasses for Tip
+#################################################################
+
+:PopularTip a owl:Class ;
+    rdfs:subClassOf :Tip ,
+        [ a owl:Restriction ;
+          owl:onProperty :complimentCount ;
+          owl:minQualifiedCardinality "50"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:integer ] .
+
+:HighlyComplimentedTip a owl:Class ;
+    rdfs:subClassOf :Tip ,
+        [ a owl:Restriction ;
+          owl:onProperty :complimentCount ;
+          owl:minQualifiedCardinality "200"^^xsd:nonNegativeInteger ;
+          owl:onDataRange xsd:integer ] .
+
+
+:review_001 a :Review ;
+    :reviewId "r001" ;
+    :stars 4 ;
+    :cool 7 ;
+    :funny 2 ;
+    :useful 3 ;
+    :reviewText "Great burger place, awesome vibes!" ;
+    :reviewDate "2024-07-15"^^xsd:date .

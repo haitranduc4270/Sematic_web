@@ -1,0 +1,8 @@
+
+services:
+  webvowl:
+    image: ukparliament/webvowl:latest
+    container_name: webvowl
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
