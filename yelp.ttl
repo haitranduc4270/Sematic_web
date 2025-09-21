@@ -4,6 +4,13 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+# Liên kết vocab ngoài
+@prefix schema: <http://schema.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix dbpedia: <http://dbpedia.org/resource/> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
 #################################################################
 # Ontology Metadata
 #################################################################
@@ -11,19 +18,31 @@
 : a owl:Ontology ;
    rdfs:label "Yelp Ontology"@en ;
    rdfs:comment "Ontology schema for Yelp dataset (Business, User, Review, Tip)"@en ;
-   owl:versionInfo "1.0" .
+   owl:versionInfo "2.0 (Linked Open Data ready)" .
 
 #################################################################
 # Classes
 #################################################################
 
-:Business a owl:Class .
-:Review a owl:Class .
-:User a owl:Class .
-:Tip a owl:Class .
+:Business a owl:Class ;
+    rdfs:subClassOf schema:LocalBusiness .
+
+:Review a owl:Class ;
+    rdfs:subClassOf schema:Review .
+
+:User a owl:Class ;
+    rdfs:subClassOf foaf:Person .
+
+:Tip a owl:Class ;
+    rdfs:subClassOf schema:Comment .
+
 :Category a owl:Class .
-:Address a owl:Class .
-:OpeningHours a owl:Class .
+
+:Address a owl:Class ;
+    rdfs:subClassOf schema:PostalAddress .
+
+:OpeningHours a owl:Class ;
+    rdfs:subClassOf schema:OpeningHoursSpecification .
 
 #################################################################
 # Object Properties
@@ -31,11 +50,13 @@
 
 :hasReview a owl:ObjectProperty ;
     rdfs:domain :Business ;
-    rdfs:range :Review .
+    rdfs:range :Review ;
+    owl:equivalentProperty schema:review .
 
 :writtenBy a owl:ObjectProperty ;
     rdfs:domain :Review ;
-    rdfs:range :User .
+    rdfs:range :User ;
+    owl:equivalentProperty schema:author .
 
 :hasTip a owl:ObjectProperty ;
     rdfs:domain :Business ;
@@ -43,23 +64,28 @@
 
 :tipWrittenBy a owl:ObjectProperty ;
     rdfs:domain :Tip ;
-    rdfs:range :User .
+    rdfs:range :User ;
+    owl:equivalentProperty schema:author .
 
 :hasCategory a owl:ObjectProperty ;
     rdfs:domain :Business ;
-    rdfs:range :Category .
+    rdfs:range :Category ;
+    owl:equivalentProperty schema:category .
 
 :hasAddress a owl:ObjectProperty ;
     rdfs:domain :Business ;
-    rdfs:range :Address .
+    rdfs:range :Address ;
+    owl:equivalentProperty schema:address .
 
 :hasOpeningHours a owl:ObjectProperty ;
     rdfs:domain :Business ;
-    rdfs:range :OpeningHours .
+    rdfs:range :OpeningHours ;
+    owl:equivalentProperty schema:openingHoursSpecification .
 
 :hasFriend a owl:ObjectProperty ;
     rdfs:domain :User ;
-    rdfs:range :User .
+    rdfs:range :User ;
+    owl:equivalentProperty foaf:knows .
 
 #################################################################
 # Datatype Properties
@@ -72,19 +98,23 @@
 
 :name a owl:DatatypeProperty ;
     rdfs:domain :Business ;
-    rdfs:range xsd:string .
+    rdfs:range xsd:string ;
+    owl:equivalentProperty schema:name .
 
 :isOpen a owl:DatatypeProperty ;
     rdfs:domain :Business ;
-    rdfs:range xsd:boolean .
+    rdfs:range xsd:boolean ;
+    owl:equivalentProperty schema:openingHours .
 
 :latitude a owl:DatatypeProperty ;
     rdfs:domain :Business ;
-    rdfs:range xsd:float .
+    rdfs:range xsd:float ;
+    owl:equivalentProperty geo:lat .
 
 :longitude a owl:DatatypeProperty ;
     rdfs:domain :Business ;
-    rdfs:range xsd:float .
+    rdfs:range xsd:float ;
+    owl:equivalentProperty geo:long .
 
 ## Review
 :reviewId a owl:DatatypeProperty ;
@@ -93,15 +123,18 @@
 
 :stars a owl:DatatypeProperty ;
     rdfs:domain :Review ;
-    rdfs:range xsd:integer .
+    rdfs:range xsd:integer ;
+    owl:equivalentProperty schema:reviewRating .
 
 :reviewDate a owl:DatatypeProperty ;
     rdfs:domain :Review ;
-    rdfs:range xsd:date .
+    rdfs:range xsd:date ;
+    owl:equivalentProperty schema:datePublished .
 
 :reviewText a owl:DatatypeProperty ;
     rdfs:domain :Review ;
-    rdfs:range xsd:string .
+    rdfs:range xsd:string ;
+    owl:equivalentProperty schema:reviewBody .
 
 :useful a owl:DatatypeProperty ;
     rdfs:domain :Review ;
@@ -122,7 +155,8 @@
 
 :userName a owl:DatatypeProperty ;
     rdfs:domain :User ;
-    rdfs:range xsd:string .
+    rdfs:range xsd:string ;
+    owl:equivalentProperty foaf:name .
 
 :yelpingSince a owl:DatatypeProperty ;
     rdfs:domain :User ;
@@ -135,7 +169,8 @@
 ## Tip
 :tipText a owl:DatatypeProperty ;
     rdfs:domain :Tip ;
-    rdfs:range xsd:string .
+    rdfs:range xsd:string ;
+    owl:equivalentProperty schema:text .
 
 :tipDate a owl:DatatypeProperty ;
     rdfs:domain :Tip ;
@@ -148,33 +183,39 @@
 ## Address
 :street a owl:DatatypeProperty ;
     rdfs:domain :Address ;
-    rdfs:range xsd:string .
+    rdfs:range xsd:string ;
+    owl:equivalentProperty schema:streetAddress .
 
 :city a owl:DatatypeProperty ;
     rdfs:domain :Address ;
-    rdfs:range xsd:string .
+    rdfs:range xsd:string ;
+    owl:equivalentProperty schema:addressLocality .
 
 :state a owl:DatatypeProperty ;
     rdfs:domain :Address ;
-    rdfs:range xsd:string .
+    rdfs:range xsd:string ;
+    owl:equivalentProperty schema:addressRegion .
 
 :postalCode a owl:DatatypeProperty ;
     rdfs:domain :Address ;
-    rdfs:range xsd:string .
+    rdfs:range xsd:string ;
+    owl:equivalentProperty schema:postalCode .
 
 ## OpeningHours
 :dayOfWeek a owl:DatatypeProperty ;
     rdfs:domain :OpeningHours ;
-    rdfs:range xsd:string .
+    rdfs:range xsd:string ;
+    owl:equivalentProperty schema:dayOfWeek .
 
 :openTime a owl:DatatypeProperty ;
     rdfs:domain :OpeningHours ;
-    rdfs:range xsd:string .
+    rdfs:range xsd:string ;
+    owl:equivalentProperty schema:opens .
 
 :closeTime a owl:DatatypeProperty ;
     rdfs:domain :OpeningHours ;
-    rdfs:range xsd:string .
-
+    rdfs:range xsd:string ;
+    owl:equivalentProperty schema:closes .
 
 
 #################################################################
@@ -281,12 +322,6 @@
 # Subclasses for Business
 #################################################################
 
-:MexicanRestaurant a owl:Class ;
-    rdfs:subClassOf :Business ,
-        [ a owl:Restriction ;
-          owl:onProperty :hasCategory ;
-          owl:hasValue :Mexican ] .
-
 :BurgerPlace a owl:Class ;
     rdfs:subClassOf :Business ,
         [ a owl:Restriction ;
@@ -348,12 +383,3 @@
           owl:minQualifiedCardinality "200"^^xsd:nonNegativeInteger ;
           owl:onDataRange xsd:integer ] .
 
-
-:review_001 a :Review ;
-    :reviewId "r001" ;
-    :stars 4 ;
-    :cool 7 ;
-    :funny 2 ;
-    :useful 3 ;
-    :reviewText "Great burger place, awesome vibes!" ;
-    :reviewDate "2024-07-15"^^xsd:date .
