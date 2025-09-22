@@ -245,66 +245,90 @@
     ] .
 
 :UsefulReview a owl:Class ;
-    owl:equivalentClass [
+    owl:equivalentClass [ 
         a owl:Class ;
-        owl:intersectionOf (
+        owl:intersectionOf ( 
             :Review
             [ a owl:Restriction ;
               owl:onProperty :useful ;
-              owl:minQualifiedCardinality "10"^^xsd:nonNegativeInteger ;
-              owl:onDataRange xsd:integer ]
+              owl:someValuesFrom [
+                  a rdfs:Datatype ;
+                  owl:onDatatype xsd:integer ;
+                  owl:withRestrictions ( [ xsd:minInclusive 10 ] )
+              ]
+            ]
         )
     ] .
 
 :FunnyReview a owl:Class ;
-    owl:equivalentClass [
+    owl:equivalentClass [ 
         a owl:Class ;
-        owl:intersectionOf (
+        owl:intersectionOf ( 
             :Review
             [ a owl:Restriction ;
               owl:onProperty :funny ;
-              owl:minQualifiedCardinality "5"^^xsd:nonNegativeInteger ;
-              owl:onDataRange xsd:integer ]
+              owl:someValuesFrom [
+                  a rdfs:Datatype ;
+                  owl:onDatatype xsd:integer ;
+                  owl:withRestrictions ( [ xsd:minInclusive 5 ] )
+              ]
+            ]
         )
     ] .
 
 :HighRatedReview a owl:Class ;
-    owl:equivalentClass [
+    owl:equivalentClass [ 
         a owl:Class ;
-        owl:intersectionOf (
+        owl:intersectionOf ( 
             :Review
             [ a owl:Restriction ;
               owl:onProperty :stars ;
-              owl:minQualifiedCardinality "4"^^xsd:nonNegativeInteger ;
-              owl:onDataRange xsd:integer ]
+              owl:someValuesFrom [
+                  a rdfs:Datatype ;
+                  owl:onDatatype xsd:integer ;
+                  owl:withRestrictions ( [ xsd:minInclusive 4 ] )
+              ]
+            ]
         )
     ] .
 
 :LowRatedReview a owl:Class ;
-    owl:equivalentClass [
+    owl:equivalentClass [ 
         a owl:Class ;
-        owl:intersectionOf (
+        owl:intersectionOf ( 
             :Review
             [ a owl:Restriction ;
               owl:onProperty :stars ;
-              owl:maxQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
-              owl:onDataRange xsd:integer ]
+              owl:someValuesFrom [
+                  a rdfs:Datatype ;
+                  owl:onDatatype xsd:integer ;
+                  owl:withRestrictions ( [ xsd:maxInclusive 2 ] )
+              ]
+            ]
         )
     ] .
 
 :ControversialReview a owl:Class ;
-    owl:equivalentClass [
+    owl:equivalentClass [ 
         a owl:Class ;
-        owl:intersectionOf (
+        owl:intersectionOf ( 
             :Review
             [ a owl:Restriction ;
               owl:onProperty :useful ;
-              owl:minQualifiedCardinality "5"^^xsd:nonNegativeInteger ;
-              owl:onDataRange xsd:integer ]
+              owl:someValuesFrom [
+                  a rdfs:Datatype ;
+                  owl:onDatatype xsd:integer ;
+                  owl:withRestrictions ( [ xsd:minInclusive 5 ] )
+              ]
+            ]
             [ a owl:Restriction ;
               owl:onProperty :funny ;
-              owl:minQualifiedCardinality "5"^^xsd:nonNegativeInteger ;
-              owl:onDataRange xsd:integer ]
+              owl:someValuesFrom [
+                  a rdfs:Datatype ;
+                  owl:onDatatype xsd:integer ;
+                  owl:withRestrictions ( [ xsd:minInclusive 5 ] )
+              ]
+            ]
         )
     ] .
 
@@ -312,29 +336,19 @@
 # Subclasses for User
 #################################################################
 
-:FriendlyUser a owl:Class ;
-    rdfs:subClassOf :User ,
-        [ a owl:Restriction ;
-          owl:onProperty :hasFriend ;
-          owl:minQualifiedCardinality "50"^^xsd:nonNegativeInteger ;
-          owl:onClass :User ] .
-
 :InfluencerUser a owl:Class ;
-    rdfs:subClassOf :User ,
-        [ a owl:Restriction ;
-          owl:onProperty :fans ;
-          owl:minQualifiedCardinality "500"^^xsd:nonNegativeInteger ;
-          owl:onDataRange xsd:integer ] .
-
-:ActiveReviewer a owl:Class ;
-    owl:equivalentClass [
+    owl:equivalentClass [ 
         a owl:Class ;
-        owl:intersectionOf (
+        owl:intersectionOf ( 
             :User
             [ a owl:Restriction ;
-              owl:onProperty :writeReview ;
-              owl:minQualifiedCardinality "20"^^xsd:nonNegativeInteger ;
-              owl:onClass :Review ]
+              owl:onProperty :fans ;
+              owl:someValuesFrom [
+                  a rdfs:Datatype ;
+                  owl:onDatatype xsd:integer ;
+                  owl:withRestrictions ( [ xsd:minInclusive 100 ] )
+              ]
+            ]
         )
     ] .
 
@@ -375,56 +389,6 @@
 # Subclasses for Business
 #################################################################
 
-:BurgerPlace a owl:Class ;
-    owl:equivalentClass [
-        a owl:Class ;
-        owl:intersectionOf (
-            :Business
-            [ a owl:Restriction ;
-              owl:onProperty :hasCategory ;
-              owl:hasValue :Burgers ]
-        )
-    ] .
-
-:Business24h a owl:Class ;
-    owl:equivalentClass [
-        a owl:Class ;
-        owl:intersectionOf (
-            :Business
-            [ a owl:Restriction ;
-              owl:onProperty :hasOpeningHours ;
-              owl:someValuesFrom [
-                  a owl:Class ;
-                  owl:intersectionOf (
-                     [ a owl:Restriction ;
-                       owl:onProperty :openTime ;
-                       owl:hasValue "00:00" ]
-                     [ a owl:Restriction ;
-                       owl:onProperty :closeTime ;
-                       owl:hasValue "23:59" ]
-                  )
-              ]
-            ]
-        )
-    ] .
-
-:NightBusiness a owl:Class ;
-    owl:equivalentClass [
-        a owl:Class ;
-        owl:intersectionOf (
-            :Business
-            [ a owl:Restriction ;
-              owl:onProperty :hasOpeningHours ;
-              owl:someValuesFrom [
-                  a owl:Restriction ;
-                  owl:onProperty :closeTime ;
-                  owl:minQualifiedCardinality "23"^^xsd:integer ;
-                  owl:onDataRange xsd:integer
-              ]
-            ]
-        )
-    ] .
-
 :HighRatedBusiness a owl:Class ;
     owl:equivalentClass [
         a owl:Class ;
@@ -458,8 +422,15 @@
             :Tip
             [ a owl:Restriction ;
               owl:onProperty :complimentCount ;
-              owl:minQualifiedCardinality "50"^^xsd:nonNegativeInteger ;
-              owl:onDataRange xsd:integer ]
+              owl:someValuesFrom [
+                  a rdfs:Datatype ;
+                  owl:onDatatype xsd:integer ;
+                  owl:withRestrictions (
+                      [ xsd:minInclusive 50 ]
+                      [ xsd:maxInclusive 100 ]
+                  )
+              ]
+            ]
         )
     ] .
 
@@ -470,8 +441,51 @@
             :Tip
             [ a owl:Restriction ;
               owl:onProperty :complimentCount ;
-              owl:minQualifiedCardinality "200"^^xsd:nonNegativeInteger ;
-              owl:onDataRange xsd:integer ]
+              owl:someValuesFrom [
+                  a rdfs:Datatype ;
+                  owl:onDatatype xsd:integer ;
+                  owl:withRestrictions (
+                      [ xsd:minInclusive 100 ]
+                  )
+              ]
+            ]
         )
     ] .
 
+:PopularTip owl:disjointWith :HighlyComplimentedTip .
+
+
+#################################################################
+# Instances
+#################################################################
+
+:review_001 a :Review ;
+:useful 11 ;
+:funny 11 ;
+:cool 7 .
+
+:review_002 a :Review ;
+:useful 11 ;
+:stars 5 .
+
+:review_005 a :Review ;
+:funny 6 .
+
+:user_1 a :User ;
+    :userId "u001" ;
+    :userName "Alice" ;
+    :yelpingSince "2020-01-15"^^xsd:date ;
+    :fans 120 ;
+    :writeReview :review_001 .
+
+:bizz_002 a :Business ;
+    :hasReview :review_001 .
+
+:bizz_003 a :Business ;
+    :hasReview :review_002 .
+
+:tip_1 a :Tip ;
+:complimentCount 60 .
+
+:tip_2 a :Tip ;
+:complimentCount 150 .
