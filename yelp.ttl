@@ -58,6 +58,12 @@
     rdfs:range :User ;
     owl:equivalentProperty schema:author .
 
+:writeReview a owl:ObjectProperty ;
+    rdfs:domain :User ;
+    rdfs:range :Review ;
+    owl:inverseOf :writtenBy ;
+    rdfs:comment "User writes a Review"@en .
+
 :hasTip a owl:ObjectProperty ;
     rdfs:domain :Business ;
     rdfs:range :Tip .
@@ -222,59 +228,86 @@
 # Subclasses for Review
 #################################################################
 
+:CoolReview a owl:Class ;
+    owl:equivalentClass [ 
+        a owl:Class ;
+        owl:intersectionOf ( 
+            :Review
+            [ a owl:Restriction ;
+              owl:onProperty :cool ;
+              owl:someValuesFrom [
+                  a rdfs:Datatype ;
+                  owl:onDatatype xsd:integer ;
+                  owl:withRestrictions ( [ xsd:minInclusive 5 ] )
+              ]
+            ]
+        )
+    ] .
+
 :UsefulReview a owl:Class ;
-    rdfs:subClassOf :Review ,
-        [ a owl:Restriction ;
-          owl:onProperty :useful ;
-          owl:minQualifiedCardinality "10"^^xsd:nonNegativeInteger ;
-          owl:onDataRange xsd:integer ] .
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :Review
+            [ a owl:Restriction ;
+              owl:onProperty :useful ;
+              owl:minQualifiedCardinality "10"^^xsd:nonNegativeInteger ;
+              owl:onDataRange xsd:integer ]
+        )
+    ] .
 
 :FunnyReview a owl:Class ;
-    rdfs:subClassOf :Review ,
-        [ a owl:Restriction ;
-          owl:onProperty :funny ;
-          owl:minQualifiedCardinality "5"^^xsd:nonNegativeInteger ;
-          owl:onDataRange xsd:integer ] .
-
-
-:CoolReview a owl:Class ;
-    rdfs:subClassOf :Review ,
-        [ a owl:Restriction ;
-          owl:onProperty :cool ;
-          owl:someValuesFrom [
-              a rdfs:Datatype ;
-              owl:onDatatype xsd:integer ;
-              owl:withRestrictions (
-                 [ xsd:minInclusive 5 ]
-              )
-          ]
-        ] .
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :Review
+            [ a owl:Restriction ;
+              owl:onProperty :funny ;
+              owl:minQualifiedCardinality "5"^^xsd:nonNegativeInteger ;
+              owl:onDataRange xsd:integer ]
+        )
+    ] .
 
 :HighRatedReview a owl:Class ;
-    rdfs:subClassOf :Review ,
-        [ a owl:Restriction ;
-          owl:onProperty :stars ;
-          owl:minQualifiedCardinality "4"^^xsd:nonNegativeInteger ;
-          owl:onDataRange xsd:integer ] .
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :Review
+            [ a owl:Restriction ;
+              owl:onProperty :stars ;
+              owl:minQualifiedCardinality "4"^^xsd:nonNegativeInteger ;
+              owl:onDataRange xsd:integer ]
+        )
+    ] .
 
 :LowRatedReview a owl:Class ;
-    rdfs:subClassOf :Review ,
-        [ a owl:Restriction ;
-          owl:onProperty :stars ;
-          owl:maxQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
-          owl:onDataRange xsd:integer ] .
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :Review
+            [ a owl:Restriction ;
+              owl:onProperty :stars ;
+              owl:maxQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+              owl:onDataRange xsd:integer ]
+        )
+    ] .
 
 :ControversialReview a owl:Class ;
-    rdfs:subClassOf :Review ,
-        [ a owl:Restriction ;
-          owl:onProperty :useful ;
-          owl:minQualifiedCardinality "5"^^xsd:nonNegativeInteger ;
-          owl:onDataRange xsd:integer ] ,
-        [ a owl:Restriction ;
-          owl:onProperty :funny ;
-          owl:minQualifiedCardinality "5"^^xsd:nonNegativeInteger ;
-          owl:onDataRange xsd:integer ] .
-
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :Review
+            [ a owl:Restriction ;
+              owl:onProperty :useful ;
+              owl:minQualifiedCardinality "5"^^xsd:nonNegativeInteger ;
+              owl:onDataRange xsd:integer ]
+            [ a owl:Restriction ;
+              owl:onProperty :funny ;
+              owl:minQualifiedCardinality "5"^^xsd:nonNegativeInteger ;
+              owl:onDataRange xsd:integer ]
+        )
+    ] .
+    
 #################################################################
 # Subclasses for User
 #################################################################
@@ -294,29 +327,49 @@
           owl:onDataRange xsd:integer ] .
 
 :ActiveReviewer a owl:Class ;
-    rdfs:subClassOf :User ,
-        [ a owl:Restriction ;
-          owl:onProperty :hasReview ;
-          owl:minQualifiedCardinality "20"^^xsd:nonNegativeInteger ;
-          owl:onClass :Review ] .
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :User
+            [ a owl:Restriction ;
+              owl:onProperty :writeReview ;
+              owl:minQualifiedCardinality "20"^^xsd:nonNegativeInteger ;
+              owl:onClass :Review ]
+        )
+    ] .
 
 :HelpfulReviewer a owl:Class ;
-    rdfs:subClassOf :User ,
-        [ a owl:Restriction ;
-          owl:onProperty :hasReview ;
-          owl:someValuesFrom :UsefulReview ] .
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :User
+            [ a owl:Restriction ;
+              owl:onProperty :writeReview ;
+              owl:someValuesFrom :UsefulReview ]
+        )
+    ] .
 
 :FunnyReviewer a owl:Class ;
-    rdfs:subClassOf :User ,
-        [ a owl:Restriction ;
-          owl:onProperty :hasReview ;
-          owl:someValuesFrom :FunnyReview ] .
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :User
+            [ a owl:Restriction ;
+              owl:onProperty :writeReview ;
+              owl:someValuesFrom :FunnyReview ]
+        )
+    ] .
 
 :ControversialReviewer a owl:Class ;
-    rdfs:subClassOf :User ,
-        [ a owl:Restriction ;
-          owl:onProperty :hasReview ;
-          owl:someValuesFrom :ControversialReview ] .
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :User
+            [ a owl:Restriction ;
+              owl:onProperty :writeReview ;
+              owl:someValuesFrom :ControversialReview ]
+        )
+    ] .
 
 #################################################################
 # Subclasses for Business
