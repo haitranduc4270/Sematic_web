@@ -307,7 +307,7 @@
               owl:onDataRange xsd:integer ]
         )
     ] .
-    
+
 #################################################################
 # Subclasses for User
 #################################################################
@@ -376,63 +376,102 @@
 #################################################################
 
 :BurgerPlace a owl:Class ;
-    rdfs:subClassOf :Business ,
-        [ a owl:Restriction ;
-          owl:onProperty :hasCategory ;
-          owl:hasValue :Burgers ] .
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :Business
+            [ a owl:Restriction ;
+              owl:onProperty :hasCategory ;
+              owl:hasValue :Burgers ]
+        )
+    ] .
 
 :Business24h a owl:Class ;
-    rdfs:subClassOf :Business ,
-        [ a owl:Restriction ;
-          owl:onProperty :hasOpeningHours ;
-          owl:someValuesFrom [
-              a owl:Class ;
-              owl:intersectionOf (
-                 [ a owl:Restriction ; owl:onProperty :openTime ; owl:hasValue "00:00" ]
-                 [ a owl:Restriction ; owl:onProperty :closeTime ; owl:hasValue "23:59" ]
-              )
-          ]
-        ] .
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :Business
+            [ a owl:Restriction ;
+              owl:onProperty :hasOpeningHours ;
+              owl:someValuesFrom [
+                  a owl:Class ;
+                  owl:intersectionOf (
+                     [ a owl:Restriction ;
+                       owl:onProperty :openTime ;
+                       owl:hasValue "00:00" ]
+                     [ a owl:Restriction ;
+                       owl:onProperty :closeTime ;
+                       owl:hasValue "23:59" ]
+                  )
+              ]
+            ]
+        )
+    ] .
 
 :NightBusiness a owl:Class ;
-    rdfs:subClassOf :Business ,
-        [ a owl:Restriction ;
-          owl:onProperty :hasOpeningHours ;
-          owl:someValuesFrom [
-              a owl:Restriction ;
-              owl:onProperty :closeTime ;
-              owl:minQualifiedCardinality "23"^^xsd:integer ;
-              owl:onDataRange xsd:integer
-          ]
-        ] .
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :Business
+            [ a owl:Restriction ;
+              owl:onProperty :hasOpeningHours ;
+              owl:someValuesFrom [
+                  a owl:Restriction ;
+                  owl:onProperty :closeTime ;
+                  owl:minQualifiedCardinality "23"^^xsd:integer ;
+                  owl:onDataRange xsd:integer
+              ]
+            ]
+        )
+    ] .
 
 :HighRatedBusiness a owl:Class ;
-    rdfs:subClassOf :Business ,
-        [ a owl:Restriction ;
-          owl:onProperty :hasReview ;
-          owl:someValuesFrom :HighRatedReview ] .
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :Business
+            [ a owl:Restriction ;
+              owl:onProperty :hasReview ;
+              owl:someValuesFrom :HighRatedReview ]
+        )
+    ] .
 
 :ControversialBusiness a owl:Class ;
-    rdfs:subClassOf :Business ,
-        [ a owl:Restriction ;
-          owl:onProperty :hasReview ;
-          owl:someValuesFrom :ControversialReview ] .
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :Business
+            [ a owl:Restriction ;
+              owl:onProperty :hasReview ;
+              owl:someValuesFrom :ControversialReview ]
+        )
+    ] .
 
 #################################################################
 # Subclasses for Tip
 #################################################################
 
 :PopularTip a owl:Class ;
-    rdfs:subClassOf :Tip ,
-        [ a owl:Restriction ;
-          owl:onProperty :complimentCount ;
-          owl:minQualifiedCardinality "50"^^xsd:nonNegativeInteger ;
-          owl:onDataRange xsd:integer ] .
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :Tip
+            [ a owl:Restriction ;
+              owl:onProperty :complimentCount ;
+              owl:minQualifiedCardinality "50"^^xsd:nonNegativeInteger ;
+              owl:onDataRange xsd:integer ]
+        )
+    ] .
 
 :HighlyComplimentedTip a owl:Class ;
-    rdfs:subClassOf :Tip ,
-        [ a owl:Restriction ;
-          owl:onProperty :complimentCount ;
-          owl:minQualifiedCardinality "200"^^xsd:nonNegativeInteger ;
-          owl:onDataRange xsd:integer ] .
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :Tip
+            [ a owl:Restriction ;
+              owl:onProperty :complimentCount ;
+              owl:minQualifiedCardinality "200"^^xsd:nonNegativeInteger ;
+              owl:onDataRange xsd:integer ]
+        )
+    ] .
 
