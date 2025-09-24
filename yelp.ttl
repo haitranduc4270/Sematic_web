@@ -238,7 +238,7 @@
               owl:someValuesFrom [
                   a rdfs:Datatype ;
                   owl:onDatatype xsd:integer ;
-                  owl:withRestrictions ( [ xsd:minInclusive 5 ] )
+                  owl:withRestrictions ( [ xsd:minInclusive 1 ] )
               ]
             ]
         )
@@ -254,7 +254,7 @@
               owl:someValuesFrom [
                   a rdfs:Datatype ;
                   owl:onDatatype xsd:integer ;
-                  owl:withRestrictions ( [ xsd:minInclusive 10 ] )
+                  owl:withRestrictions ( [ xsd:minInclusive 1 ] )
               ]
             ]
         )
@@ -270,7 +270,7 @@
               owl:someValuesFrom [
                   a rdfs:Datatype ;
                   owl:onDatatype xsd:integer ;
-                  owl:withRestrictions ( [ xsd:minInclusive 5 ] )
+                  owl:withRestrictions ( [ xsd:minInclusive 1 ] )
               ]
             ]
         )
@@ -286,7 +286,7 @@
               owl:someValuesFrom [
                   a rdfs:Datatype ;
                   owl:onDatatype xsd:integer ;
-                  owl:withRestrictions ( [ xsd:minInclusive 4 ] )
+                  owl:withRestrictions ( [ xsd:minInclusive 3 ] )
               ]
             ]
         )
@@ -318,7 +318,7 @@
               owl:someValuesFrom [
                   a rdfs:Datatype ;
                   owl:onDatatype xsd:integer ;
-                  owl:withRestrictions ( [ xsd:minInclusive 5 ] )
+                  owl:withRestrictions ( [ xsd:minInclusive 1 ] )
               ]
             ]
             [ a owl:Restriction ;
@@ -326,7 +326,7 @@
               owl:someValuesFrom [
                   a rdfs:Datatype ;
                   owl:onDatatype xsd:integer ;
-                  owl:withRestrictions ( [ xsd:minInclusive 5 ] )
+                  owl:withRestrictions ( [ xsd:minInclusive 2 ] )
               ]
             ]
         )
@@ -346,7 +346,7 @@
               owl:someValuesFrom [
                   a rdfs:Datatype ;
                   owl:onDatatype xsd:integer ;
-                  owl:withRestrictions ( [ xsd:minInclusive 100 ] )
+                  owl:withRestrictions ( [ xsd:minInclusive 2 ] )
               ]
             ]
         )
@@ -454,38 +454,3 @@
 
 :PopularTip owl:disjointWith :HighlyComplimentedTip .
 
-
-#################################################################
-# Instances
-#################################################################
-
-:review_001 a :Review ;
-:useful 11 ;
-:funny 11 ;
-:cool 7 .
-
-:review_002 a :Review ;
-:useful 11 ;
-:stars 5 .
-
-:review_005 a :Review ;
-:funny 6 .
-
-:user_1 a :User ;
-    :userId "u001" ;
-    :userName "Alice" ;
-    :yelpingSince "2020-01-15"^^xsd:date ;
-    :fans 120 ;
-    :writeReview :review_001 .
-
-:bizz_002 a :Business ;
-    :hasReview :review_001 .
-
-:bizz_003 a :Business ;
-    :hasReview :review_002 .
-
-:tip_1 a :Tip ;
-:complimentCount 60 .
-
-:tip_2 a :Tip ;
-:complimentCount 150 .
